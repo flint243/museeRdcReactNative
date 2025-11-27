@@ -1,0 +1,17 @@
+/*
+ *   Copyright (c) 2025 
+ *   All rights reserved.
+ */
+import * as SecureStore from 'expo-secure-store';
+
+export const saveToken = async (token: string) => {
+  await SecureStore.setItemAsync('authToken', token);
+};
+
+export const getToken = async (): Promise<string | null> => {
+  return await SecureStore.getItemAsync('authToken');
+};
+
+export const removeToken = async () => {
+  await SecureStore.deleteItemAsync('authToken');
+};
